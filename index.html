@@ -1,0 +1,42 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <title>CSS Stego Chat Demo</title> 
+  <link rel="stylesheet" href="{{ url_for('static_files', filename='base.css') }}"> 
+</head> 
+<body>
+    <div class="chat-container"> 
+        <h1>CSS Steganographic Chat Demo</h1> 
+     
+        {% with messages = get_flashed_messages() %} 
+          {% if messages %} 
+            <ul style="list-style:none; padding-left:0; color:#fbbf24;"> 
+              {% for m in messages %} 
+                <li>{{ m }}</li> 
+              {% endfor %} 
+            </ul> 
+          {% endif %} 
+        {% endwith %} 
+     
+        <form method="post" action="{{ url_for('encode') }}"> 
+          <label for="msg">Enter message to hide:</label><br> 
+          <textarea id="msg" name="message" placeholder="Type your secret 
+    message..."></textarea><br><br> 
+          <button type="submit">Hide in CSS (encode)</button> 
+        </form> 
+     
+        <hr style="margin:24px 0; border-color:#374151;"> 
+     
+        <p> 
+          After encoding, download the stego CSS here: 
+          <a href="{{ url_for('static_files', filename='encoded.css') }}" 
+    target="_blank">encoded.css</a> 
+          (will exist after first encode). 
+        </p> 
+        <form method="post" action="{{ url_for('decode') }}"> 
+            <button type="submit">Decode from encoded.css</button> 
+        </form> 
+      </div> 
+    </body> 
+    </html>    
